@@ -1,0 +1,9 @@
+# Ignore .env files
+.env
+.env*
+
+# Ignore node_modules
+node_modules/
+
+# Ignore Firebase admin SDK JSON
+student-teacher-schedule-465e0-firebase-adminsdk-fbsvc-123accf517.json
