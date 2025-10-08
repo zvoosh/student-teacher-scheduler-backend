@@ -8,7 +8,7 @@ const PORT = 3005;
 app.use(express.json());
 
 app.use(cors({
-  origin: 'https://apointments.dusanprogram.eu/',
+  origin: 'https://apointments.dusanprogram.eu',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   credentials: true
 }));
