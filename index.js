@@ -7,11 +7,12 @@ const PORT = 3000;
 
 app.use(express.json());
 
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-  })
-);
+app.use(cors({
+  origin: 'https://apointments.dusanprogram.eu/',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true
+}));
+
 
 // Create a user
 app.post("/api/users", async (req, res) => {
