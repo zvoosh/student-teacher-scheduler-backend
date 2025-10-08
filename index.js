@@ -7,12 +7,21 @@ const PORT = 3005;
 
 app.use(express.json());
 
+const allowedOrigins = [
+  'https://apointments.dusanprogram.eu',
+  'http://localhost:5173'
+];
+
 app.use(cors({
-  origin: 'https://apointments.dusanprogram.eu',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
-
 
 // Create a user
 app.post("/api/users", async (req, res) => {
