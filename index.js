@@ -111,7 +111,7 @@ app.get("/api/users", async (req, res) => {
   try {
     const table = await db.collection("users").get();
     const users = table.docs.map((doc) => doc.data());
-    res.status(200).json({ message: "All good" });
+    res.status(200).json(users);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -124,7 +124,7 @@ app.get("/api/teacher", async (req, res) => {
     const users = table.docs
       .map((doc) => doc.data())
       .filter((user) => user.role === "teacher");
-    res.status(200).json({ message: "All good" });
+    res.status(200).json(users);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -212,7 +212,7 @@ app.get("/api/appointments", async (req, res) => {
   try {
     const table = await db.collection("appointments").get();
     const users = table.docs.map((doc) => doc.data());
-    res.status(200).json({ message: "All good" });
+    res.status(200).json(users);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
