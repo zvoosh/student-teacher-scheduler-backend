@@ -6,7 +6,6 @@ const PORT = 3005;
 
 app.use(express.json());
 
-
 // Create a user
 app.post("/api/users", async (req, res) => {
   req.body.uid = uuidv4();
@@ -126,6 +125,7 @@ app.post("/api/teacher-appointments", async (req, res) => {
     dateTime,
     message,
     fromTeacher = true,
+    created = new Date(),
   } = req.body;
   try {
     await db
@@ -140,7 +140,8 @@ app.post("/api/teacher-appointments", async (req, res) => {
         teacherId,
         dateTime: new Date(dateTime),
         message,
-        fromTeacher
+        fromTeacher,
+        created,
       });
     res.status(201).json({ message: "Appointment created" });
   } catch (err) {
@@ -161,6 +162,7 @@ app.post("/api/student-appointments", async (req, res) => {
     dateTime,
     message,
     fromTeacher = false,
+    created = new Date(),
   } = req.body;
   try {
     await db
@@ -175,7 +177,8 @@ app.post("/api/student-appointments", async (req, res) => {
         teacherId,
         dateTime: new Date(dateTime),
         message,
-        fromTeacher
+        fromTeacher,
+        created,
       });
     res.status(201).json({ message: "Appointment created" });
   } catch (err) {
