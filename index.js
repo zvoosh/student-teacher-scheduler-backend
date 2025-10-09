@@ -125,6 +125,7 @@ app.post("/api/teacher-appointments", async (req, res) => {
     teacherId,
     dateTime,
     message,
+    fromTeacher = true,
   } = req.body;
   try {
     await db
@@ -139,6 +140,7 @@ app.post("/api/teacher-appointments", async (req, res) => {
         teacherId,
         dateTime: new Date(dateTime),
         message,
+        fromTeacher
       });
     res.status(201).json({ message: "Appointment created" });
   } catch (err) {
@@ -158,6 +160,7 @@ app.post("/api/student-appointments", async (req, res) => {
     teacherId,
     dateTime,
     message,
+    fromTeacher = false,
   } = req.body;
   try {
     await db
@@ -172,6 +175,7 @@ app.post("/api/student-appointments", async (req, res) => {
         teacherId,
         dateTime: new Date(dateTime),
         message,
+        fromTeacher
       });
     res.status(201).json({ message: "Appointment created" });
   } catch (err) {
