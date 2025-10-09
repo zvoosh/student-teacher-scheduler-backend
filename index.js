@@ -11,20 +11,15 @@ const allowedOrigins = [
   "https://apointments.dusanprogram.eu",
   "http://localhost:5173",
 ];
-
 app.use(
   cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: true, // Reflects incoming origin
     credentials: true,
   })
 );
-app.options("*", cors());
+
+app.options("*", cors()); // Handles preflight
+
 // Create a user
 app.post("/api/users", async (req, res) => {
   req.body.uid = uuidv4();
