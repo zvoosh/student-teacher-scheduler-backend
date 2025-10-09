@@ -1,24 +1,11 @@
 const { v4: uuidv4 } = require("uuid");
 const express = require("express");
-const cors = require("cors");
 const { db } = require("./firebase");
 const app = express();
 const PORT = 3005;
 
 app.use(express.json());
 
-const allowedOrigins = [
-  "https://apointments.dusanprogram.eu",
-  "http://localhost:5173",
-];
-app.use(
-  cors({
-    origin: true, // Reflects incoming origin
-    credentials: true,
-  })
-);
-
-app.options("*", cors()); // Handles preflight
 
 // Create a user
 app.post("/api/users", async (req, res) => {
