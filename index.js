@@ -25,8 +25,6 @@ app.use(
   })
 );
 
-app.options("/api/users", cors()); // Handle preflight
-
 // Create a user
 app.post("/api/users", async (req, res) => {
   req.body.uid = uuidv4();
