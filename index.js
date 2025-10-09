@@ -24,7 +24,7 @@ app.use(
     credentials: true,
   })
 );
-
+app.options("*", cors());
 // Create a user
 app.post("/api/users", async (req, res) => {
   req.body.uid = uuidv4();
