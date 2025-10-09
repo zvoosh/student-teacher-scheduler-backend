@@ -8,20 +8,24 @@ const PORT = 3005;
 app.use(express.json());
 
 const allowedOrigins = [
-  'https://apointments.dusanprogram.eu',
-  'http://localhost:5173'
+  "https://apointments.dusanprogram.eu",
+  "http://localhost:5173",
 ];
 
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
+
+app.options("/api/users", cors()); // Handle preflight
 
 // Create a user
 app.post("/api/users", async (req, res) => {
@@ -109,7 +113,7 @@ app.get("/api/users", async (req, res) => {
   try {
     const table = await db.collection("users").get();
     const users = table.docs.map((doc) => doc.data());
-    res.status(201).json(users);
+    res.status(200).json({ message: "All good" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -122,7 +126,7 @@ app.get("/api/teacher", async (req, res) => {
     const users = table.docs
       .map((doc) => doc.data())
       .filter((user) => user.role === "teacher");
-    res.status(201).json(users);
+    res.status(200).json({ message: "All good" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -210,7 +214,7 @@ app.get("/api/appointments", async (req, res) => {
   try {
     const table = await db.collection("appointments").get();
     const users = table.docs.map((doc) => doc.data());
-    res.status(201).json(users);
+    res.status(200).json({ message: "All good" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
